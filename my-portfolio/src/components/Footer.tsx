@@ -77,8 +77,8 @@ const Footer: React.FC = () => {
     {
       icon: MailIcon,
       label: t("footerEmail"),
-      value: "gabkos21@gmail.com",
-      href: "mailto:gabkos21@gmail.com",
+      value: "gbakos21@gmail.com",
+      href: "mailto:gbakos21@gmail.com",
     },
     {
       icon: PhoneIcon,
