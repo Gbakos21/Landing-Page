@@ -57,6 +57,7 @@ export type TranslationKey =
   | "downloadLabel"
   | "downloadAriaLabel"
   | "projectSmurfDesc"
+  | "projectKaloriakalauzDesc"
   | "projectAnalyzerDesc"
   | "projectSmartCvDesc"
   | "projectWorkoutDesc"
@@ -92,6 +93,8 @@ export type TranslationKey =
 
 export const translations: Record<Language, Record<TranslationKey, string>> = {
   hu: {
+    projectKaloriakalauzDesc:
+      "A Kalóriakalauz egy full-stack kalóriaszámláló és étrendtervező webalkalmazás, amelyet a BME Szoftverarchitektúrák tárgyához készítettünk. Egy helyen kezeli az étkezésnaplót, a személyre szabott kalória- és makrócélokat, a saját recepteket, valamint a testsúly és a testméretek követését. Az étrendtervező az étkezési preferenciák, allergének és kizárt alapanyagok figyelembevételével állít össze javaslatot, a kimutatások pedig grafikonokon teszik áttekinthetővé a haladást. A mobilbarát felületet vonalkód-olvasás és Open Food Facts-integráció egészíti ki; a React–TypeScript frontend mögött Python FastAPI és PostgreSQL dolgozik.",
     navPortfolio: "Portfolio",
     navProjects: "Projektek",
     navLanguageHu: "Magyar",
@@ -203,6 +206,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     certCiscoDevasc: "Cisco DEVASC fejlesztői tanúsítvány",
   },
   en: {
+    projectKaloriakalauzDesc:
+      "Kalóriakalauz is a full-stack calorie tracking and meal planning web app we built for the Software Architectures course at BME. It brings together a food diary, personalised calorie and macro targets, custom recipes, and weight and body measurement tracking. The meal planner suggests meals based on dietary preferences, allergens and excluded ingredients, while interactive charts make progress easy to follow. The mobile-friendly interface includes barcode scanning and Open Food Facts integration, backed by a React and TypeScript frontend, a Python FastAPI service and PostgreSQL.",
     navPortfolio: "Portfolio",
     navProjects: "Projects",
     navLanguageHu: "Hungarian",
@@ -314,6 +319,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     certCiscoDevasc: "Certified Cisco DEVASC developer",
   },
   de: {
+    projectKaloriakalauzDesc:
+      "Kalóriakalauz ist eine Full-Stack-Webanwendung zur Kalorienerfassung und Ernährungsplanung, die wir für das Fach Softwarearchitekturen an der BME entwickelt haben. Sie vereint ein Ernährungstagebuch, persönliche Kalorien- und Makronährstoffziele, eigene Rezepte sowie die Erfassung von Gewicht und Körpermaßen. Der Ernährungsplaner berücksichtigt Vorlieben, Allergene und ausgeschlossene Zutaten; interaktive Diagramme machen Fortschritte sichtbar. Die mobilfreundliche Oberfläche bietet einen Barcode-Scanner und eine Open-Food-Facts-Anbindung. Technisch basiert die Anwendung auf React und TypeScript, Python FastAPI und PostgreSQL.",
     navPortfolio: "Portfolio",
     navProjects: "Projekte",
     navLanguageHu: "Ungarisch",

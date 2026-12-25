@@ -49,6 +49,29 @@ const AppContent: React.FC = () => {
             </Reveal>
             <Reveal>
               <ProjectCard
+                title="Kalóriakalauz"
+                description={t("projectKaloriakalauzDesc")}
+                href="https://kaloriakalauz.gbakos.hu/"
+                image="/logos/kaloriakalauz.svg"
+                tech={[
+                  "React",
+                  "TypeScript",
+                  "Tailwind CSS",
+                  "TanStack Query",
+                  "Recharts",
+                  "Python",
+                  "FastAPI",
+                  "PostgreSQL",
+                  "Open Food Facts API",
+                  "Docker",
+                  "Vitest",
+                  "Playwright",
+                ]}
+                screenshot="/screenshots/kaloriakalauz.png"
+              />
+            </Reveal>
+            <Reveal>
+              <ProjectCard
                 title="Smurf village"
                 description={t("projectSmurfDesc")}
                 href="https://smurf.gbakos.hu"
