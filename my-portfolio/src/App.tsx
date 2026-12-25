@@ -132,16 +132,6 @@ const AppContent: React.FC = () => {
                 screenshot="/screenshots/kaloriakalauz.png"
               />
             </Reveal>
-            <Reveal>
-              <ProjectCard
-                title="Smurf village"
-                description={t("projectSmurfDesc")}
-                href="https://smurf.gbakos.hu"
-                image="/smurf.svg"
-                tech={["React", "TypeScript", "MUI", "ASP.NET Core", "REST API"]}
-                screenshot="/screenshots/smurf.png"
-              />
-            </Reveal>
           <Reveal>
             <ProjectCard
               title="BME Diplomadolgozat"
@@ -463,6 +453,16 @@ const AppContent: React.FC = () => {
                 "Mapbox GL JS",
               ]}
               screenshot="/screenshots/plaza.png"
+            />
+          </Reveal>
+          <Reveal>
+            <ProjectCard
+              title="Smurf village"
+              description={t("projectSmurfDesc")}
+              href="https://smurf.gbakos.hu"
+              image="/smurf.svg"
+              tech={["React", "TypeScript", "MUI", "ASP.NET Core", "REST API"]}
+              screenshot="/screenshots/smurf.png"
             />
           </Reveal>
           <Reveal>
