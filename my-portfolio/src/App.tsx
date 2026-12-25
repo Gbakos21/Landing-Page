@@ -53,7 +53,24 @@ const AppContent: React.FC = () => {
                 description={t("projectJegyzetmuhelyDesc")}
                 href="https://jegyzetmuhely.gbakos.hu/"
                 image="/logos/jegyzetmuhely.svg"
-                tech={["HTML5", "CSS3", "JavaScript", "SVG", "AI"]}
+                tech={[
+                  "Vue 3",
+                  "Vue Router",
+                  "Vite",
+                  "Node.js",
+                  "Markdoc",
+                  "KaTeX",
+                  "highlight.js",
+                  "SVG",
+                  "OpenAI API",
+                  "Anthropic API",
+                  "Docker",
+                  "GitLab CI/CD",
+                  "Playwright",
+                  "CSP",
+                  "Upload quarantine",
+                  "Rate limiting",
+                ]}
                 screenshot="/screenshots/jegyzetmuhely.png"
               />
             </Reveal>
@@ -80,6 +97,14 @@ const AppContent: React.FC = () => {
                   "StatsForecast",
                   "scikit-learn",
                   "Docker",
+                  "SQLAlchemy",
+                  "Alembic",
+                  "OAuth 2.0",
+                  "TOTP / MFA",
+                  "Argon2",
+                  "CSRF protection",
+                  "Rate limiting",
+                  "Superset RLS",
                 ]}
                 screenshot="/screenshots/zsebor.png"
               />
@@ -149,7 +174,7 @@ const AppContent: React.FC = () => {
                 "X (Twitter)",
                 "Gyakori kerdesek",
               ]}
-              screenshot="/screenshots/analyzer.png"
+              screenshot="/screenshots/analyzer-v2.png"
             />
           </Reveal>
           <Reveal>
@@ -181,7 +206,7 @@ const AppContent: React.FC = () => {
                 "Formspree",
                 "Cloudflare",
               ]}
-              screenshot="/screenshots/smartcv.png"
+              screenshot="/screenshots/smartcv-v2.png"
             />
           </Reveal>
           <Reveal>
