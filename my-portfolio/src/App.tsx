@@ -49,9 +49,19 @@ const AppContent: React.FC = () => {
             </Reveal>
             <Reveal>
               <ProjectCard
+                title="Jegyzetműhely"
+                description={t("projectJegyzetmuhelyDesc")}
+                href="https://jegyzetmuhely.gbakos.hu/"
+                image="/logos/jegyzetmuhely.svg"
+                tech={["HTML5", "CSS3", "JavaScript", "SVG", "AI"]}
+                screenshot="/screenshots/jegyzetmuhely.png"
+              />
+            </Reveal>
+            <Reveal>
+              <ProjectCard
                 title="Zsebőr"
                 description={t("projectZseborDesc")}
-                href="https://zsebor.gbakos.hu/app"
+                href="https://zsebor.gbakos.hu/"
                 image="/logos/zsebor.svg"
                 tech={[
                   "React",

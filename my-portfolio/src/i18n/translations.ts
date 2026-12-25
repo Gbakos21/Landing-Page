@@ -59,6 +59,7 @@ export type TranslationKey =
   | "projectSmurfDesc"
   | "projectKaloriakalauzDesc"
   | "projectZseborDesc"
+  | "projectJegyzetmuhelyDesc"
   | "projectAnalyzerDesc"
   | "projectSmartCvDesc"
   | "projectWorkoutDesc"
@@ -94,6 +95,8 @@ export type TranslationKey =
 
 export const translations: Record<Language, Record<TranslationKey, string>> = {
   hu: {
+    projectJegyzetmuhelyDesc:
+      "A Jegyzetműhelyben egyetemi tananyagokat készítek: előadásdiákból és jegyzetekből tanulható, fejezetekre bontott leckéket, kidolgozott példákat és önellenőrző feladatokat állítok össze AI segítségével. A cél, hogy a hallgatók megértsék az összefüggéseket, és célzottan tudjanak készülni a ZH-kra és vizsgákra. Az anyagok egyetem, kar, szak és tantárgy szerint böngészhetők; a tanulást kereső, tartalomjegyzék, ábrák és kódpéldák segítik. A mobilbarát felület világos és sötét módban is használható. A projektben a webfejlesztés mellett a tananyag felépítése és közérthető bemutatása is központi szerepet kap.",
     projectZseborDesc:
       "A Zsebőr egy AI-ügynökkel támogatott személyes pénzügyi alkalmazás, amely a BME VIK Üzleti intelligencia tárgyához és a BME AUT × Gránit Bank Agentic AI pályázathoz készült. A banki tranzakciókból áttekinthető költéselemzést, egyenleg-előrejelzést és személyre szabott jelzéseket készít, az adatokat pedig csevegésen keresztül is segít értelmezni. Különlegessége a saját költési szerkezetből számolt személyes infláció és a beágyazott Superset dashboard. A React–TypeScript felület mögött FastAPI, PostgreSQL, Airflow- és dbt-adatfolyam, valamint idősoros előrejelzés és anomáliadetektálás dolgozik.",
     projectKaloriakalauzDesc:
@@ -209,6 +212,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     certCiscoDevasc: "Cisco DEVASC fejlesztői tanúsítvány",
   },
   en: {
+    projectJegyzetmuhelyDesc:
+      "Through Jegyzetműhely, I create university learning materials: using AI, I turn lecture slides and notes into structured lessons, worked examples and self-assessment exercises. The aim is to help students understand how concepts connect and prepare effectively for tests and exams. Materials are organised by university, faculty, degree programme and subject, with search, tables of contents, illustrations and code examples to support learning. The mobile-friendly interface offers both light and dark modes. Alongside web development, the project focuses on instructional structure and clear explanations.",
     projectZseborDesc:
       "Zsebőr is a personal finance app supported by an AI agent, built for BME VIK's Business Intelligence course and the BME AUT × Gránit Bank Agentic AI competition. It turns bank transactions into clear spending analyses, balance forecasts and personalised alerts, with a chat interface that helps explain the underlying data. Highlights include personal inflation calculated from individual spending patterns and embedded Superset dashboards. A React and TypeScript interface connects to FastAPI, PostgreSQL, Airflow and dbt data pipelines, time-series forecasting and anomaly detection.",
     projectKaloriakalauzDesc:
@@ -324,6 +329,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     certCiscoDevasc: "Certified Cisco DEVASC developer",
   },
   de: {
+    projectJegyzetmuhelyDesc:
+      "Mit Jegyzetműhely erstelle ich universitäre Lernmaterialien: Mithilfe von KI bereite ich Vorlesungsfolien und Skripte als strukturierte Lektionen, ausgearbeitete Beispiele und Aufgaben zur Selbstkontrolle auf. Studierende sollen Zusammenhänge verstehen und sich gezielt auf Klausuren und Prüfungen vorbereiten können. Die Inhalte sind nach Universität, Fakultät, Studiengang und Fach geordnet; Suche, Inhaltsverzeichnisse, Abbildungen und Codebeispiele unterstützen das Lernen. Die mobilfreundliche Oberfläche bietet einen hellen und einen dunklen Modus. Neben der Webentwicklung stehen die didaktische Struktur und verständliche Erklärungen im Mittelpunkt.",
     projectZseborDesc:
       "Zsebőr ist eine persönliche Finanzanwendung mit KI-Agent, entwickelt für das Fach Business Intelligence an der BME VIK und den Agentic-AI-Wettbewerb von BME AUT × Gránit Bank. Sie bereitet Banktransaktionen als übersichtliche Ausgabenanalysen, Kontostandsprognosen und individuelle Hinweise auf; eine Chatoberfläche hilft, die zugrunde liegenden Daten zu verstehen. Besonderheiten sind die persönliche Inflationsrate auf Basis des eigenen Ausgabenprofils und eingebettete Superset-Dashboards. Hinter der React-TypeScript-Oberfläche arbeiten FastAPI, PostgreSQL, Airflow- und dbt-Datenpipelines sowie Zeitreihenprognosen und Anomalieerkennung.",
     projectKaloriakalauzDesc:
