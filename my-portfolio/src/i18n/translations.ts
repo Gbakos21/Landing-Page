@@ -79,12 +79,15 @@ export type TranslationKey =
   | "languageHu"
   | "languageEn"
   | "languageDe"
+  | "languageEs"
   | "languageLevelNative"
   | "languageLevelB2"
-  | "languageLevelHobby"
+  | "languageLevelA2"
+  | "languageLevelBeginner"
   | "languageHuAria"
   | "languageEnAria"
   | "languageDeAria"
+  | "languageEsAria"
   | "certTitle"
   | "certBme"
   | "certNetwork"
@@ -197,12 +200,15 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     languageHu: "Magyar",
     languageEn: "Angol",
     languageDe: "Német",
+    languageEs: "Spanyol",
     languageLevelNative: "Anyanyelv",
     languageLevelB2: "B2",
-    languageLevelHobby: "Hobbi",
+    languageLevelA2: "A2",
+    languageLevelBeginner: "Kezdő",
     languageHuAria: "Magyar szint: 5/5",
     languageEnAria: "Angol szint: 3/5",
-    languageDeAria: "Német szint: 1/5",
+    languageDeAria: "Német szint: 2/5",
+    languageEsAria: "Spanyol szint: 1/5",
     certTitle: "Végzettségek és tanúsítványok",
     certBme: "BME VIK Mérnökinformatikus BSc diploma",
     certNetwork: "Hálózattervező technikus és rendszergazdai technikus",
@@ -314,12 +320,15 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     languageHu: "Hungarian",
     languageEn: "English",
     languageDe: "German",
+    languageEs: "Spanish",
     languageLevelNative: "Native",
     languageLevelB2: "B2",
-    languageLevelHobby: "Hobby",
+    languageLevelA2: "A2",
+    languageLevelBeginner: "Beginner",
     languageHuAria: "Hungarian level: 5/5",
     languageEnAria: "English level: 3/5",
-    languageDeAria: "German level: 1/5",
+    languageDeAria: "German level: 2/5",
+    languageEsAria: "Spanish level: 1/5",
     certTitle: "Education & Certificates",
     certBme: "BME VIK Computer Engineering BSc diploma",
     certNetwork: "Network design technician and system administrator technician",
@@ -431,12 +440,15 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     languageHu: "Ungarisch",
     languageEn: "Englisch",
     languageDe: "Deutsch",
+    languageEs: "Spanisch",
     languageLevelNative: "Muttersprache",
     languageLevelB2: "B2",
-    languageLevelHobby: "Hobby",
+    languageLevelA2: "A2",
+    languageLevelBeginner: "Anfänger",
     languageHuAria: "Ungarisch Niveau: 5/5",
     languageEnAria: "Englisch Niveau: 3/5",
-    languageDeAria: "Deutsch Niveau: 1/5",
+    languageDeAria: "Deutsch Niveau: 2/5",
+    languageEsAria: "Spanisch Niveau: 1/5",
     certTitle: "Abschluesse und Zertifikate",
     certBme: "BME VIK Informatikingenieur BSc Abschluss",
     certNetwork: "Netzwerkplaner und Systemadministrator Techniker",

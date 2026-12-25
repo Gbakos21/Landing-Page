@@ -1175,6 +1175,10 @@ body.cookie-banner-open .welcome-arrow {
   --dot-color: #ffb05c;
 }
 
+.lang-row[data-lang="es"] {
+  --dot-color: #ff758f;
+}
+
 .lang-info {
   display: grid;
   gap: 2px;

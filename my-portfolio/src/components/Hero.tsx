@@ -18,8 +18,8 @@ const Hero: React.FC = () => {
             <a
               className="action-button"
               href="/CV-Bakos_Gergo.pdf"
-              download
-              onClick={() => trackDownload("CV-Bakos_Gergo.pdf", "/CV-Bakos_Gergo.pdf")}
+              download="Bakos_Gergő_2026-12-25.pdf"
+              onClick={() => trackDownload("Bakos_Gergő_2026-12-25.pdf", "/CV-Bakos_Gergo.pdf")}
             >
               {t("heroCtaCv")}
               <span className="download-icon" aria-hidden="true" />
@@ -113,9 +113,22 @@ const Hero: React.FC = () => {
               <div className="lang-row" data-lang="de">
                 <div className="lang-info">
                   <span className="lang-name">{t("languageDe")}</span>
-                  <span className="lang-level">{t("languageLevelHobby")}</span>
+                  <span className="lang-level">{t("languageLevelA2")}</span>
                 </div>
                 <div className="lang-dots" aria-label={t("languageDeAria")}>
+                  <span className="lang-dot is-on" />
+                  <span className="lang-dot is-on" />
+                  <span className="lang-dot" />
+                  <span className="lang-dot" />
+                  <span className="lang-dot" />
+                </div>
+              </div>
+              <div className="lang-row" data-lang="es">
+                <div className="lang-info">
+                  <span className="lang-name">{t("languageEs")}</span>
+                  <span className="lang-level">{t("languageLevelBeginner")}</span>
+                </div>
+                <div className="lang-dots" aria-label={t("languageEsAria")}>
                   <span className="lang-dot is-on" />
                   <span className="lang-dot" />
                   <span className="lang-dot" />
