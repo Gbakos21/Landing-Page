@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="bg" x1="6" y1="2" x2="42" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8b7cff"/>
+      <stop offset=".55" stop-color="#5b4cf0"/>
+      <stop offset="1" stop-color="#2e2393"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="24" cy="13" r="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coin" x1="18" y1="7" x2="30" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#e9a521"/>
+    </linearGradient>
+    <linearGradient id="pocket" x1="24" y1="20" x2="24" y2="43" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e4e1ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="13" fill="url(#bg)"/>
+  <g transform="translate(24 25.5) scale(.94) translate(-24 -25.5)">
+  <rect x=".5" y=".5" width="47" height="47" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".18"/>
+  <circle cx="24" cy="14" r="16" fill="url(#glow)"/>
+  <circle cx="24" cy="15.5" r="7.5" fill="url(#coin)"/>
+  <circle cx="24" cy="15.5" r="5.2" fill="none" stroke="#b8790f" stroke-opacity=".55" stroke-width="1.2"/>
+  <path d="M12.6 20.9Q24 24.6 35.4 20.9Q37.5 20.3 37.5 22.4V29.5C37.5 35.6 31.6 39.6 24 42.6 16.4 39.6 10.5 35.6 10.5 29.5V22.4Q10.5 20.3 12.6 20.9Z" fill="url(#pocket)"/>
+  <path d="M13.5 25.6Q24 28.6 34.5 25.6" fill="none" stroke="#5b4cf0" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.6 2.2" opacity=".7"/>
+  <path d="M19.6 32.4l3.1 3 5.9-6" fill="none" stroke="#3a2db0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M36.2 6.6Q36.8 9.6 39.6 10.2 36.8 10.8 36.2 13.8 35.6 10.8 32.8 10.2 35.6 9.6 36.2 6.6Z" fill="#ffd27a"/>
+</svg>
