@@ -3,6 +3,8 @@ import { createPortal } from "react-dom";
 import { useI18n } from "../i18n/I18nProvider";
 import techKey from "../utils/techColor";
 import { trackDownload, trackLinkClick } from "../utils/analytics";
+import { screenshotAssets } from "../utils/screenshotAssets";
+import { preloadScreenshot } from "../utils/preloadScreenshot";
 
 export type ProjectCardProps = {
   title: string;
@@ -34,24 +36,27 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   const rel = targetBlank ? "noopener noreferrer" : undefined;
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [previewIndex, setPreviewIndex] = useState(0);
+  const [loadedScreenshot, setLoadedScreenshot] = useState("");
+  const [isZoomed, setIsZoomed] = useState(false);
   const { t } = useI18n();
   const label = actionLabel ?? t("openProject");
   const ariaLabel = actionAriaLabel ?? `${title} ${t("openProjectLabel")}`;
   const visibleScreenshots = screenshots ?? (screenshot ? [screenshot] : []);
   const activeScreenshot = visibleScreenshots[previewIndex] ?? visibleScreenshots[0];
+  const activeAsset = screenshotAssets[activeScreenshot];
   const hasMultipleScreenshots = visibleScreenshots.length > 1;
   const getThumbnail = (shot: string) =>
+    screenshotAssets[shot]?.thumbnail ??
     shot.replace("/screenshots/", "/screenshots/thumbs/").replace(/\.png$/i, ".jpg");
+  const warmScreenshot = (shot: string) => {
+    void preloadScreenshot(screenshotAssets[shot]?.src ?? shot).catch(() => {});
+  };
   const projectUrl = href.startsWith("http")
     ? href.replace(/^https?:\/\//, "").replace(/\/$/, "")
     : href;
 
   useEffect(() => {
-    if (!isPreviewOpen) {
-      document.body.classList.remove("no-scroll");
-      document.documentElement.classList.remove("no-scroll");
-      return;
-    }
+    if (!isPreviewOpen) return;
 
     document.body.classList.add("no-scroll");
     document.documentElement.classList.add("no-scroll");
@@ -70,6 +75,19 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isPreviewOpen]);
+
+  useEffect(() => {
+    if (!isPreviewOpen || !activeScreenshot) return;
+    let cancelled = false;
+    const src = activeAsset?.src ?? activeScreenshot;
+    void preloadScreenshot(src)
+      .catch(() => preloadScreenshot(activeScreenshot))
+      .then((ready) => {
+        if (!cancelled) setLoadedScreenshot(ready);
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [isPreviewOpen, activeScreenshot, activeAsset]);
 
   const handleClick = () => {
     if (download) {
@@ -96,11 +114,24 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               >
                 x
               </button>
-              <img
-                src={activeScreenshot}
-                alt={`${title} screenshot nagyban`}
-                decoding="async"
-              />
+              <div className={`image-modal__viewport${isZoomed ? " is-zoomed" : ""}`}>
+                <button
+                  type="button"
+                  className="image-modal__image"
+                  onClick={() => setIsZoomed((zoomed) => !zoomed)}
+                  aria-label={`${title} – ${t(isZoomed ? "fitImageLabel" : "zoomImageLabel")}`}
+                  aria-pressed={isZoomed}
+                  style={isZoomed && activeAsset ? { width: activeAsset.width } : undefined}
+                >
+                  <img
+                    src={loadedScreenshot || getThumbnail(activeScreenshot)}
+                    width={activeAsset?.width}
+                    height={activeAsset?.height}
+                    alt={`${title} screenshot nagyban`}
+                    decoding="async"
+                  />
+                </button>
+              </div>
               <div className="image-modal__footer">
                 <span className="image-modal__project">{title}</span>
                 <a
@@ -174,7 +205,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                   <button
                     className="shot-button"
                     type="button"
+                    onPointerEnter={() => warmScreenshot(shot)}
+                    onFocus={() => warmScreenshot(shot)}
+                    onPointerDown={() => warmScreenshot(shot)}
                     onClick={() => {
+                      setLoadedScreenshot("");
+                      setIsZoomed(false);
                       setPreviewIndex(index);
                       setIsPreviewOpen(true);
                     }}
@@ -182,11 +218,16 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                   >
                     <img
                       src={getThumbnail(shot)}
+                      srcSet={screenshotAssets[shot] ? `${getThumbnail(shot)} ${Math.min(640, screenshotAssets[shot].width)}w, ${screenshotAssets[shot].thumbnailLarge} ${Math.min(1280, screenshotAssets[shot].width)}w` : undefined}
+                      sizes="(max-width: 480px) 90vw, 420px"
+                      width={screenshotAssets[shot]?.width}
+                      height={screenshotAssets[shot]?.height}
                       alt={`${title} screenshot ${index + 1}`}
                       loading="lazy"
                       decoding="async"
                       onError={(event) => {
                         event.currentTarget.onerror = null;
+                        event.currentTarget.removeAttribute("srcset");
                         event.currentTarget.src = shot;
                       }}
                     />

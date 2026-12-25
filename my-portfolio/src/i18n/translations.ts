@@ -53,6 +53,8 @@ export type TranslationKey =
   | "openProject"
   | "openProjectLabel"
   | "openImageLabel"
+  | "zoomImageLabel"
+  | "fitImageLabel"
   | "closeLabel"
   | "downloadLabel"
   | "downloadAriaLabel"
@@ -161,6 +163,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     openProject: "Megnyitás",
     openProjectLabel: "Projekt megnyitása",
     openImageLabel: "Képernyőkép nagyítása",
+    zoomImageLabel: "Nagyítás eredeti felbontásra",
+    fitImageLabel: "Teljes kép megjelenítése",
     closeLabel: "Bezárás",
     downloadLabel: "Letöltés",
     downloadAriaLabel: "letöltése",
@@ -281,6 +285,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     openProject: "Open",
     openProjectLabel: "Open project",
     openImageLabel: "Open screenshot",
+    zoomImageLabel: "Zoom to original resolution",
+    fitImageLabel: "Fit entire image",
     closeLabel: "Close",
     downloadLabel: "Download",
     downloadAriaLabel: "download",
@@ -401,6 +407,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     openProject: "Oeffnen",
     openProjectLabel: "Projekt oeffnen",
     openImageLabel: "Screenshot oeffnen",
+    zoomImageLabel: "In Originalauflösung vergrößern",
+    fitImageLabel: "Ganzes Bild anzeigen",
     closeLabel: "Schliessen",
     downloadLabel: "Herunterladen",
     downloadAriaLabel: "herunterladen",

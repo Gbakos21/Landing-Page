@@ -629,7 +629,7 @@ body.no-scroll {
 .reveal {
   opacity: 0;
   transform: translateY(36px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition: opacity 0.28s ease, transform 0.28s ease;
   width: 100%;
   box-sizing: border-box;
   padding-top: 6px;
@@ -2265,6 +2265,7 @@ body.cookie-banner-open .welcome-arrow {
   position: relative;
   z-index: 1;
   max-width: min(92vw, 960px);
+  width: min(92vw, 960px);
   max-height: calc(100vh - 80px);
   border-radius: 18px;
   overflow: hidden;
@@ -2279,6 +2280,41 @@ body.cookie-banner-open .welcome-arrow {
   display: block;
   max-height: calc(100vh - 140px);
   object-fit: contain;
+}
+
+.image-modal__viewport {
+  max-height: calc(100vh - 140px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.image-modal__image {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.image-modal__image:focus-visible {
+  outline: 2px solid #58deff;
+  outline-offset: -2px;
+}
+
+.image-modal__viewport.is-zoomed .image-modal__image {
+  max-width: none;
+  cursor: zoom-out;
+}
+
+.image-modal__viewport.is-zoomed img {
+  max-width: none;
+  max-height: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { transition: none; transform: none; }
 }
 
 .image-modal__footer {
@@ -2331,6 +2367,7 @@ body.cookie-banner-open .welcome-arrow {
 
 .image-modal__close {
   position: absolute;
+  z-index: 2;
   top: 10px;
   right: 10px;
   width: 34px;

@@ -16,15 +16,16 @@ const Navbar: React.FC = () => {
 
   useEffect(() => {
     let frameId: number | null = null;
+    const header = document.querySelector<HTMLElement>(".site-header");
+    const projects = document.getElementById("projektek");
+    let navHeight = 0;
+    let projectsTop = Infinity;
 
     const updateNavigationState = () => {
-      const projects = document.getElementById("projektek");
-      const navHeight =
-        document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? 0;
       const readingLine = window.scrollY + navHeight + window.innerHeight * 0.18;
       const nextIsScrolled = window.scrollY > 20;
       const nextActiveSection =
-        projects && readingLine >= projects.offsetTop ? "projektek" : "portfolio";
+        readingLine >= projectsTop ? "projektek" : "portfolio";
 
       if (isScrolledRef.current !== nextIsScrolled) {
         isScrolledRef.current = nextIsScrolled;
@@ -35,6 +36,15 @@ const Navbar: React.FC = () => {
         activeSectionRef.current = nextActiveSection;
         setActiveSection(nextActiveSection);
       }
+    };
+
+    // Measure on layout changes, rather than forcing layout on every scroll frame.
+    const measureNavigation = () => {
+      navHeight = header?.offsetHeight ?? 0;
+      projectsTop = projects
+        ? projects.getBoundingClientRect().top + window.scrollY
+        : Infinity;
+      updateNavigationState();
     };
 
     const scheduleUpdate = () => {
@@ -48,13 +58,17 @@ const Navbar: React.FC = () => {
       });
     };
 
-    updateNavigationState();
+    const resizeObserver = new ResizeObserver(measureNavigation);
+    resizeObserver.observe(document.body);
+    if (header) resizeObserver.observe(header);
+    measureNavigation();
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("resize", measureNavigation);
 
     return () => {
       window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("resize", measureNavigation);
+      resizeObserver.disconnect();
       if (frameId !== null) {
         window.cancelAnimationFrame(frameId);
       }
