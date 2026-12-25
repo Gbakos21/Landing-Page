@@ -169,6 +169,20 @@ body.no-scroll {
   .bg-orbs {
     animation: orbFloat 26s ease-in-out infinite;
   }
+
+  html.is-scrolling .bg-aurora,
+  html.is-scrolling .bg-orbs,
+  html.no-scroll .bg-aurora,
+  html.no-scroll .bg-orbs {
+    animation-play-state: paused;
+  }
+}
+
+@media (min-width: 901px) {
+  /* The gradients stay in place; defer live glass filtering until scroll settles. */
+  html.is-scrolling .card {
+    backdrop-filter: none;
+  }
 }
 
 .header {

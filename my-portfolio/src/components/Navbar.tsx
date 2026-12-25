@@ -16,6 +16,8 @@ const Navbar: React.FC = () => {
 
   useEffect(() => {
     let frameId: number | null = null;
+    let scrollIdleTimer: number | undefined;
+    const root = document.documentElement;
     const header = document.querySelector<HTMLElement>(".site-header");
     const projects = document.getElementById("projektek");
     let navHeight = 0;
@@ -48,6 +50,18 @@ const Navbar: React.FC = () => {
     };
 
     const scheduleUpdate = () => {
+      // Avoid repeatedly filtering a moving, full-window backdrop on desktop.
+      // This only changes rendering while scrolling; the settled view is identical.
+      if (scrollIdleTimer !== undefined) {
+        window.clearTimeout(scrollIdleTimer);
+      } else {
+        root.classList.add("is-scrolling");
+      }
+      scrollIdleTimer = window.setTimeout(() => {
+        root.classList.remove("is-scrolling");
+        scrollIdleTimer = undefined;
+      }, 160);
+
       if (frameId !== null) {
         return;
       }
@@ -69,6 +83,8 @@ const Navbar: React.FC = () => {
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", measureNavigation);
       resizeObserver.disconnect();
+      window.clearTimeout(scrollIdleTimer);
+      root.classList.remove("is-scrolling");
       if (frameId !== null) {
         window.cancelAnimationFrame(frameId);
       }
